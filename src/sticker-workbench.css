@@ -1,0 +1,329 @@
+.desk-actions {
+  position: absolute;
+  z-index: 5;
+  left: 28px;
+  bottom: 28px;
+  display: flex;
+  gap: 12px;
+}
+
+.desk-actions .dd-button {
+  min-height: 50px;
+  padding-inline: 24px;
+  font-size: 15px;
+}
+
+.journal-paper {
+  position: relative;
+  min-height: 180px;
+  flex: 1;
+}
+
+.journal-form .journal-paper textarea {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.journal-sticker-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.journal-sticker-layer.is-placing {
+  border: 2px dashed var(--ui-focus);
+  border-radius: 18px;
+  background: rgba(12, 192, 181, 0.06);
+  cursor: crosshair;
+  pointer-events: auto;
+}
+
+.journal-sticker {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.journal-sticker.dd-button {
+  --button-fill: transparent;
+  --button-line: transparent;
+  --button-shadow: none;
+  width: auto;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.journal-sticker.dd-button:enabled:hover {
+  border: 0;
+  background: transparent;
+}
+
+.journal-sticker.is-readonly {
+  pointer-events: none;
+}
+
+.journal-sticker.is-selected {
+  cursor: grab;
+}
+
+.journal-sticker.is-selected:active {
+  cursor: grabbing;
+}
+
+.journal-sticker.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--ui-focus);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.journal-sticker img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
+
+.image-source-controls {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.image-upload {
+  min-height: 112px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  padding: 18px;
+  border: 1px dashed var(--ui-ink);
+  border-radius: 7px 14px 7px 7px;
+  background: var(--ui-lavender);
+  color: var(--ui-ink);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.image-upload:hover {
+  transform: translateY(-2px);
+  border-color: var(--ui-focus);
+  background: var(--ui-gold);
+}
+
+.image-upload span {
+  font-size: 14px;
+  font-weight: 800;
+}
+.image-upload small {
+  color: var(--ui-ink-muted);
+  font-size: 11px;
+}
+
+.image-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.cutout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cutout-actions .dd-button {
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+
+.studio-target-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.studio-target-actions .dd-button {
+  min-height: 50px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.studio-target-actions .studio-confirm.is-desk {
+  --button-fill: var(--ui-lavender);
+  --button-hover: #c9c6e8;
+}
+
+.studio-target-actions .studio-confirm.is-desk:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.studio-target-actions .studio-confirm.is-journal {
+  --button-fill: var(--ui-gold);
+  --button-hover: #dfb568;
+}
+
+.studio-target-actions .studio-confirm.is-journal:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.studio-target-actions .studio-confirm.is-wall {
+  --button-fill: #cfd0ed;
+  --button-hover: #bbbde2;
+}
+
+.studio-target-actions .studio-confirm.is-wall:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.manual-cutout-shell {
+  display: block;
+  padding: 28px;
+  overflow: hidden;
+  background-color: var(--ui-lavender);
+  background-image: radial-gradient(circle, rgba(53, 46, 65, 0.14) 2px, transparent 2px);
+  background-size: 26px 26px;
+}
+
+.manual-cutout {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--ui-ink);
+  border-radius: 8px 16px 8px 8px;
+  background: var(--ui-paper);
+  color: var(--ui-ink);
+  box-shadow:
+    3px 4px 0 var(--ui-ink),
+    var(--ui-panel-shadow);
+}
+
+.manual-cutout > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.manual-cutout > header p {
+  margin: 0 0 4px;
+  color: var(--ui-ink-muted);
+  font-size: 12px;
+}
+
+.manual-cutout-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.manual-cutout-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-ink);
+  border-radius: 5px 9px 5px 5px;
+  background: var(--ui-paper);
+  color: var(--ui-ink);
+  font-size: 12px;
+}
+
+.manual-cutout-frame {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  border: 1px solid var(--ui-ink);
+  border-radius: 8px 16px 8px 8px;
+  background-color: var(--ui-lavender);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: 2px 3px 0 var(--ui-ink);
+}
+
+.manual-cutout-frame canvas {
+  display: block;
+  max-width: 88%;
+  max-height: 88%;
+  transform-origin: center;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.manual-cutout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.manual-cutout-actions .dd-button {
+  min-width: 118px;
+}
+
+@media (max-width: 700px) {
+  .desk-actions {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .desk-actions .dd-button {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .journal-paper {
+    min-height: 120px;
+  }
+  .sticker-studio-controls {
+    overflow-y: auto;
+  }
+  .studio-target-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .manual-cutout-shell {
+    padding: 10px;
+  }
+  .manual-cutout {
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .manual-cutout-toolbar label {
+    width: 100%;
+  }
+}

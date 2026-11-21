@@ -1,0 +1,313 @@
+.space-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+.space-controls {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+.space-stage[data-phase='out'],
+.space-stage[data-phase='releasing'],
+.space-stage[data-phase='loading'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.space-controls[data-phase='out'],
+.space-controls[data-phase='releasing'],
+.space-controls[data-phase='loading'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.feature-space-nav {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 160;
+  padding: 8px 10px 11px 8px;
+  border: 1px solid var(--ui-ink);
+  border-radius: 8px 14px 8px 8px;
+  background: var(--ui-paper);
+}
+.feature-space-nav button {
+  min-width: 68px;
+}
+.space-loading-status,
+.space-message {
+  position: fixed;
+  z-index: 150;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 22px;
+  max-width: min(440px, 80vw);
+  border-radius: 20px;
+  background: #fffaf0;
+  color: #285850;
+  box-shadow: 0 8px 30px #20382d18;
+}
+.space-message button + button {
+  margin-left: 10px;
+}
+.window-view-options {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+}
+.sticker-board-space {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #285850;
+  background: #bcc2b3;
+  outline: none;
+}
+.sticker-board-space:focus-visible {
+  outline: 3px solid #fff5cc;
+  outline-offset: -5px;
+}
+.sticker-board-viewport {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.sticker-board-viewport canvas {
+  touch-action: none;
+}
+.sticker-rotate-handle-icon {
+  position: absolute;
+  z-index: 3;
+  color: #fff;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 2px #1f332766);
+}
+.sticker-board-menu-trigger {
+  position: absolute;
+  z-index: 20;
+  top: 22px;
+  right: 24px;
+}
+.sticker-board-menu-trigger svg {
+  width: 19px;
+  height: 19px;
+}
+.sticker-board-artworks > button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+.sticker-board-drawer {
+  position: absolute;
+  z-index: 19;
+  top: 74px;
+  right: 24px;
+  width: min(340px, calc(100vw - 48px));
+  max-height: min(560px, calc(100vh - 104px));
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--ui-ink);
+  border-radius: 7px 14px 7px 7px;
+  color: var(--ui-ink);
+  background: var(--ui-paper);
+  box-shadow:
+    3px 4px 0 var(--ui-ink),
+    var(--ui-panel-shadow);
+  backdrop-filter: blur(16px);
+}
+.sticker-board-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 12px;
+}
+.sticker-board-drawer-heading strong {
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.sticker-board-drawer-heading .dd-icon-button {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+}
+.sticker-board-drawer-heading svg {
+  width: 18px;
+}
+.sticker-board-drawer p {
+  margin: 12px 4px 2px;
+  color: #526861;
+  font-size: 13px;
+}
+.sticker-board-artworks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.sticker-board-artworks > .dd-button {
+  width: 100%;
+  min-height: 96px;
+  padding: 9px 7px 7px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px 10px 6px 6px;
+  --button-line: var(--ui-ink);
+  --button-shadow: 1px 2px 0 var(--ui-ink);
+}
+.sticker-board-artworks > .dd-button:enabled:hover {
+  --button-fill: var(--ui-lavender);
+}
+.sticker-board-artworks .dd-button__label {
+  display: contents;
+}
+.sticker-board-artworks img,
+.sticker-board-artworks > button > svg {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+.sticker-board-artworks span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sticker-board-artworks > .sticker-board-create {
+  border-style: dashed;
+  --button-fill: var(--ui-lavender);
+  --button-hover: #c9c6e8;
+}
+.sticker-board-artworks > .sticker-board-create svg {
+  width: 30px;
+  height: 30px;
+}
+.sticker-placement-actions {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px 8px 16px;
+  border: 1px solid #fff9e58c;
+  border-radius: 999px;
+  color: #31534c;
+  background: #fffaf0ec;
+  box-shadow: 0 14px 40px #1e322540;
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+.sticker-placement-actions span {
+  margin-right: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sticker-placement-actions .dd-icon-button {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+}
+.sticker-placement-actions svg {
+  width: 19px;
+  height: 19px;
+}
+.sticker-board-toast {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(520px, calc(100vw - 190px));
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: #31534c;
+  background: #fffaf0ed;
+  box-shadow: 0 8px 28px #1e32252b;
+  transform: translateX(-50%);
+}
+[data-feature-space='sticker'] .sticker-studio {
+  padding-left: 130px;
+}
+[data-feature-space='sticker'] .manual-cutout-shell {
+  padding-left: 130px;
+}
+.sticker-studio[hidden] {
+  display: none;
+}
+.journal-page-left.is-blank-page {
+  background: var(--journal-paper, #fffaf0);
+}
+[data-feature-space='journal'] .journal-panel {
+  left: calc(50% + 60px);
+  width: min(1180px, calc(100vw - 280px));
+}
+@media (max-width: 700px) {
+  .feature-space-nav {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 6px;
+  }
+  .feature-space-nav .dd-button {
+    min-width: 54px;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+  [data-feature-space='sticker'] .sticker-studio,
+  [data-feature-space='sticker'] .manual-cutout-shell {
+    padding-left: 0;
+    padding-bottom: 100px;
+  }
+  .sticker-board-menu-trigger {
+    top: 14px;
+    right: 14px;
+  }
+  .sticker-board-drawer {
+    top: 64px;
+    right: 12px;
+    width: min(340px, calc(100vw - 24px));
+    max-height: calc(100vh - 170px);
+  }
+  .sticker-placement-actions {
+    bottom: 102px;
+  }
+  .sticker-board-toast {
+    top: 14px;
+    max-width: calc(100vw - 150px);
+    font-size: 13px;
+  }
+  .window-view-options {
+    bottom: 100px;
+  }
+  [data-feature-space='journal'] .desk-actions {
+    bottom: 100px;
+  }
+  [data-feature-space='journal'] .journal-panel {
+    left: 8px;
+    right: 68px;
+    bottom: 110px;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-stage,
+  .space-controls {
+    transition: none;
+  }
+}

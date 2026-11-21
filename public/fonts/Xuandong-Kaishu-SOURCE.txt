@@ -1,0 +1,14 @@
+Xuandong Kaishu / 玄冬楷书
+
+Source: https://github.com/Skr-ZERO/Xuandong-Kaishu
+License: SIL Open Font License 1.1, as recorded in
+../../docs/changes/2026-08-19-002-journal-handwriting-fonts.md.
+
+The original TTF is retained unchanged for source and audit purposes.
+TTF SHA-256: cd3ae5d3a7bad43470db8400e1afbe5fcd0489580a37dcc9a1c5a8bfff894f93
+TTF size: 7,454,924 bytes
+
+Web delivery: Xuandong-Kaishu.woff2, encoded from the unmodified TTF with
+FontTools 4.66.1 and Brotli; no glyph subsetting was applied.
+WOFF2 SHA-256: e335fee54fce46b4aba0dac053babdfb41e4a30457973fafa6d9840f2ad3cfc85
+WOFF2 size: 3,713,128 bytes

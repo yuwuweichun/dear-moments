@@ -1,0 +1,99 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.scene-loading-overlay {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: auto;
+  background: #f7f1e7;
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+
+.scene-loading-overlay[data-phase='exiting'] {
+  opacity: 0;
+}
+.scene-loading-overlay[data-brand='false'] {
+  transition-duration: 150ms;
+}
+.scene-loading-overlay[data-reduced-motion='true'] {
+  transition: none;
+}
+.app-controls {
+  display: contents;
+}
+.scene-content {
+  position: absolute;
+  inset: 0;
+}
+.scene-loading-content {
+  display: contents;
+}
+
+.scene-loading-animation {
+  display: block;
+  width: min(86vw, 120svh, 960px);
+  height: auto;
+  position: relative;
+  aspect-ratio: 20 / 9;
+}
+
+.scene-loading-animation svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.loading-logo-current,
+.loading-logo-previous {
+  position: absolute;
+  inset: 0;
+}
+.loading-logo-previous {
+  opacity: 1;
+  animation: loading-previous-out 200ms ease-out forwards;
+}
+@keyframes loading-previous-out {
+  to {
+    opacity: 0;
+  }
+}
+.scene-loading-overlay[data-phase='holding'] .loading-logo-previous,
+.scene-loading-overlay[data-phase='exiting'] .loading-logo-previous {
+  opacity: 0;
+}
+.loading-logo-static path[class^='unOdLvHr_'] {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+.loading-logo-static .loading-solid-window {
+  animation: none;
+  width: var(--target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading-overlay {
+    transition: none;
+  }
+  .loading-logo-previous {
+    animation: none;
+    opacity: 0;
+  }
+}

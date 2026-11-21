@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="100 150 800 360" role="img" aria-labelledby="title description">
+  <title id="title">Dear Moments</title>
+  <desc id="description">Dear Moments drawn with soft graphite pencil, with broken grain and gently irregular edges on warm paper.</desc>
+  <defs>
+    <filter id="pencil" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".045 .16" numOctaves="3" seed="12" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="sketch" />
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="4" result="tooth" />
+      <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.45" result="tooth-alpha" />
+      <feComposite in="sketch" in2="tooth-alpha" operator="in" />
+    </filter>
+    <style>@keyframes unveil{to{width:var(--target)}}.window{width:0;animation:unveil 1400ms cubic-bezier(.22,.61,.36,1) both}@keyframes unOdLvHr_draw{to{stroke-dashoffset:0}}[class^="unOdLvHr_"]{stroke-dasharray:520;stroke-dashoffset:520;animation:unOdLvHr_draw 1400ms ease-out both}@media(prefers-reduced-motion:reduce){.window{animation:none;width:var(--target)}[class^="unOdLvHr_"]{animation:none;stroke-dashoffset:0}}</style>
+    <clipPath id="clip-table" clipPathUnits="userSpaceOnUse"><rect x="100" y="120" width="0" height="440" class="window" style="--target:800px" /></clipPath>
+  </defs>
+  <rect id="background" width="1000" height="700" fill="#f7f1e7" />
+  <g fill="none" stroke="#55504b" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
+  <g id="dear" stroke-width="3">
+    <path transform="translate(365 190)" d="M0 60V0H18C52 0 52 60 18 60Z" class="unOdLvHr_190" />
+    <path transform="translate(433 190)" d="M0 0H38M0 0V60H38M0 29H30" class="unOdLvHr_191" />
+    <path transform="translate(501 190)" d="M0 60 23 0 46 60M9 39H37" class="unOdLvHr_192" />
+    <path transform="translate(569 190)" d="M0 60V0H22C52 0 52 30 22 30H0M22 30 47 60" class="unOdLvHr_193" />
+  </g>
+  <g id="moments" stroke-width="4.5">
+    <path transform="translate(150 310)" d="M0 140V0L35 64 70 0V140" class="unOdLvHr_310" />
+    <path transform="translate(250 310)" d="M35 0C-12 0-12 140 35 140S82 0 35 0Z" class="unOdLvHr_311" />
+    <path transform="translate(350 310)" d="M0 140V0L35 64 70 0V140" class="unOdLvHr_312" />
+    <path transform="translate(450 310)" d="M70 0H0V140H70M0 68H56" class="unOdLvHr_313" />
+    <path transform="translate(550 310)" d="M0 140V0L70 140V0" class="unOdLvHr_314" />
+    <path transform="translate(650 310)" d="M0 0H70M35 0V140" class="unOdLvHr_315" />
+    <path transform="translate(750 310)" d="M70 12C36-18 0 4 0 34C0 75 70 61 70 104C70 137 30 153 0 127" class="unOdLvHr_316" />
+  </g>
+  <path id="table-outline" data-loading-final="true" class="unOdLvHr_6" d="M864 447h1" stroke="#55504b" stroke-width="7" />
+  </g>
+</svg>
